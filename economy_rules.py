@@ -37,7 +37,7 @@ Where the next election stands (build: next)
     python economy_rules.py             read FRED and the survey, check what they give, keep it, and build data/economy_rules.json
     python economy_rules.py --offline   build data/economy_rules.json from the figures in data/economy/
 """
-import csv, datetime, decimal, io, json, math, os, sys, time, urllib.error, urllib.request
+import csv, datetime, decimal, io, json, math, os, sys, time, urllib.error, urllib.parse, urllib.request
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,6 +46,7 @@ ROOT = os.path.join(HERE, 'data', 'economy')
 OUT = os.path.join(HERE, 'data', 'economy_rules.json')
 HISTORY = os.path.join(HERE, 'data', 'economy_rules_log.csv')
 FRED = 'https://fred.stlouisfed.org/graph/fredgraph.csv'
+FRED_API = 'https://api.stlouisfed.org/fred/series/observations'
 AGENT = {'User-Agent': 'misery-and-momentum/1.0 (update)'}
 # series: (how often, the first period it must reach back to, the lowest and highest believable value, the largest
 # believable step from one period to the next in a NEW figure, and the largest believable revision to a figure already
@@ -104,6 +105,19 @@ def get(url, tries=3, wait=2.0, timeout=30, binary=False):
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
             if attempt == tries - 1: raise
         time.sleep(wait * 2 ** attempt)
+
+
+def fred_table(sid, start):
+    """One series from `start`, as FRED's download gives it (observation_date,<series>). With a key in FRED_API_KEY it is
+    read from FRED's API, as update.py reads FRED; without one, from the download link behind FRED's charts, which does
+    not answer requests from GitHub's servers (README: FRED needs a key on GitHub). Either way it goes through the same
+    parse and checks."""
+    key = os.environ.get('FRED_API_KEY', '').strip()
+    if not key:
+        return get(f'{FRED}?id={sid}&cosd={start}')
+    q = urllib.parse.urlencode({'series_id': sid, 'api_key': key, 'file_type': 'json', 'observation_start': start})
+    obs = json.loads(get(f'{FRED_API}?{q}'))['observations']
+    return f'observation_date,{sid}\n' + ''.join(f"{o['date']},{o['value']}\n" for o in obs)
 
 
 def parse(text, sid):
@@ -168,7 +182,7 @@ def refresh(root=ROOT, read=None, today=None, read_spf=None, trust=()):
     raised together, so the run that called this can say so. The exception's `items` lists each as (name, 'held' for a
     check it failed or 'unreached' for a source out of reach, what happened). A series named in `trust` is kept without
     the checks against the figures held (after somebody has looked at it); its shape is still checked."""
-    read = read or (lambda sid, start: get(f'{FRED}?id={sid}&cosd={start}'))
+    read = read or fred_table
     read_spf = read_spf or (lambda: get(SPF, binary=True, timeout=60))
     os.makedirs(root, exist_ok=True); changed, failed = [], []
     for sid, (freq, start, *_) in SERIES.items():
