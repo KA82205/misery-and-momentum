@@ -1,8 +1,8 @@
 {
  "year": 2028,
  "party_in_office": "Republican",
- "read": "2026-12-09T15:04Z",
- "checked": "2026-12-09",
+ "read": "2026-12-14T05:25Z",
+ "checked": "2026-12-14",
  "nominees": {
   "Republican": {
    "name": null,
@@ -45,28 +45,28 @@
   {
    "source": "Wikipedia",
    "what": "2028 Republican Party presidential primaries",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1390226673",
-   "revision": 1390226673,
-   "edited": "2026-12-08T04:36:36Z",
-   "retrieved": "2026-12-09T15:04Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391414869",
+   "revision": 1391414869,
+   "edited": "2026-12-14T04:30:15Z",
+   "retrieved": "2026-12-14T05:25Z",
    "licence": "CC BY-SA 4.0"
   },
   {
    "source": "Wikipedia",
    "what": "2028 Democratic Party presidential primaries",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1390464181",
-   "revision": 1390464181,
-   "edited": "2026-12-09T13:45:38Z",
-   "retrieved": "2026-12-09T15:04Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391408071",
+   "revision": 1391408071,
+   "edited": "2026-12-14T03:28:38Z",
+   "retrieved": "2026-12-14T05:25Z",
    "licence": "CC BY-SA 4.0"
   },
   {
    "source": "Wikipedia",
    "what": "2028 New Hampshire Republican presidential primary",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1390328391",
-   "revision": 1390328391,
-   "edited": "2026-12-08T21:27:57Z",
-   "retrieved": "2026-12-09T15:04Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391382522",
+   "revision": 1391382522,
+   "edited": "2026-12-14T00:20:16Z",
+   "retrieved": "2026-12-14T05:25Z",
    "licence": "CC BY-SA 4.0"
   }
  ],
