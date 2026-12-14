@@ -288,6 +288,58 @@ def test_reading_the_same_figures_again_changes_nothing():
         update.HERE, update.INPUTS = real
 
 
+def test_a_source_read_again_is_saved_when_nothing_else_is_new():
+    """A source that an earlier run of the day could not reach, read again on a run that finds nothing new: the date of the
+    reading is saved (The Margin's monitor reads it from the repository), and nothing is recalculated. A source still out of
+    reach, or a run with nothing read again, saves nothing."""
+    import contextlib, datetime, io, types
+    names = ('HERE', 'D', 'INPUTS', 'refresh_table', 'refresh_prices', 'refresh_states', 'refresh_polls', 'OUT', 'ER', 'SEATS', 'THIRD', 'economy_due', 'subprocess')
+    real, real_output = {n: getattr(update, n) for n in names}, os.environ.get('GITHUB_OUTPUT')
+
+    def recalculated(*a, **k):
+        raise AssertionError('the model was run again')
+
+    try:
+        root = tempfile.mkdtemp(); data = os.path.join(root, 'data'); os.makedirs(data)
+        today = str(datetime.datetime.now(datetime.timezone.utc).astimezone(update.ET).date())
+        json.dump({'as_of': today, 'sp500': {'date': '2026-12-11', 'value': 7000.0}}, open(os.path.join(data, 'latest.json'), 'w'))
+        update.HERE, update.D, update.INPUTS = root, data, ['data/latest.json']
+        json.dump(update.fingerprint(today, []), open(os.path.join(data, 'fingerprint.json'), 'w'))
+        before = {'made': '2026-12-13T05:22:00Z', 'economy_read': '2026-12-13T05:22:00Z', 'read_on': {'economy': '2026-12-11', 'polls': today},
+                  'read': [], 'new': [], 'held': [], 'failed': ['UNRATE: not reached'], 'held_names': [], 'keys_held': []}
+        log_path = os.path.join(data, 'update_log.json')
+        nothing = lambda *a, **k: None
+        update.refresh_table = update.refresh_prices = update.refresh_states = update.refresh_polls = nothing
+        update.OUT = types.SimpleNamespace(refresh=lambda *a: ('same', 'nothing new'))
+        update.ER = types.SimpleNamespace(refresh=lambda **k: [], Held=real['ER'].Held)
+        update.SEATS = update.THIRD = lambda day: ('same', 'nothing new')
+        update.economy_due = lambda now, new_day, force=False: True
+        update.subprocess = types.SimpleNamespace(run=recalculated)
+
+        def run():
+            out = os.path.join(root, 'output'); open(out, 'w').close(); os.environ['GITHUB_OUTPUT'] = out
+            with contextlib.redirect_stdout(io.StringIO()):
+                assert update.main([]) == 0
+            return dict(line.rstrip('\n').split('=', 1) for line in open(out))
+
+        json.dump(before, open(log_path, 'w'))
+        said = run(); log = json.load(open(log_path))
+        assert said == {'changed': 'true', 'feed': 'false', 'what': 'read again: economy'}          # saved, and other sites are not told
+        assert log['read_on'] == {'economy': today, 'polls': today} and log['failed'] == [] and log['keys_held'] == []
+        saved = open(log_path).read()
+        assert run() == {'changed': 'false'} and open(log_path).read() == saved                       # an hour later, nothing read again: nothing saved
+        json.dump(before, open(log_path, 'w')); saved = open(log_path).read()
+        update.refresh_table = lambda path, rules, day, trust, report, monthly: report['failed'].append('UNRATE: not reached')
+        assert run() == {'changed': 'false'} and open(log_path).read() == saved                       # still out of reach: its old date stays
+    finally:
+        for n, v in real.items():
+            setattr(update, n, v)
+        if real_output is None:
+            os.environ.pop('GITHUB_OUTPUT', None)
+        else:
+            os.environ['GITHUB_OUTPUT'] = real_output
+
+
 def test_a_projection_is_archived_only_when_it_says_something_new():
     pr = json.load(open(os.path.join(HERE, 'projection_2028.json')))
     same = copy.deepcopy(pr); same['as_of'] = 'another day'; same['data_through']['prices'] = '2031-01-01'
@@ -337,5 +389,6 @@ def test_a_call_that_changes_is_something_new():
 
 if __name__ == '__main__':
     test_checks(); test_history_is_let_be_and_new_figures_are_not(); test_a_missing_value_is_not_a_zero(); test_a_failed_series_keeps_its_figures(); test_a_real_shock_passes_when_the_agency_gives_the_same_figure(); test_the_archive_is_written_once(); test_changes_are_explained()
-    test_the_economy_is_read_when_a_release_could_be_out(); test_reading_the_same_figures_again_changes_nothing(); test_a_projection_is_archived_only_when_it_says_something_new(); test_a_call_that_changes_is_something_new(); test_when_a_run_ends_as_failed()
-    print('ok (checks, held figures, the archive, when a run is made and when it ends as failed)')
+    test_the_economy_is_read_when_a_release_could_be_out(); test_reading_the_same_figures_again_changes_nothing(); test_a_source_read_again_is_saved_when_nothing_else_is_new()
+    test_a_projection_is_archived_only_when_it_says_something_new(); test_a_call_that_changes_is_something_new(); test_when_a_run_ends_as_failed()
+    print('ok (checks, held figures, the archive, when a run is made, what a run with nothing new saves, and when it ends as failed)')

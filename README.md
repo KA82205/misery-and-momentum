@@ -419,8 +419,10 @@ release is late or a morning run did not start, and on the first run of each day
 
 **When the model is run again.** After reading, every file the run ahead reads is fingerprinted and compared with the
 fingerprints of the last run (`data/fingerprint.json`). The date a file was fetched is not part of the fingerprint. If
-nothing differs and the day is the same, the run ends: nothing is recalculated and nothing is saved. The first run of
-each day always goes through, because the page's date and the 30-day approval window move with the day.
+nothing differs and the day is the same, the run ends and nothing is recalculated. The one thing it saves is the date of
+a source read again after a run that could not reach it, so that the date of the last good reading, which The Margin's
+monitor checks, is never older than it really is. The first run of each day always goes through, because the page's
+date and the 30-day approval window move with the day.
 
 **"Every hour" is what is asked of GitHub, not what GitHub promises.** GitHub starts scheduled runs when it has room,
 and in November 2026 it was starting this account's scheduled runs hours late. A late run loses nothing but time. The

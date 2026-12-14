@@ -24,8 +24,10 @@ What it reads, and when
 
 When it runs the model again
     After reading, every file the run-ahead reads is fingerprinted and compared with the fingerprints of the last run
-    (data/fingerprint.json). If none differs and the day is the same, the run stops there: nothing is recalculated and
-    nothing is saved. The first run of each day always goes through, so the page's date and its 30-day windows keep up.
+    (data/fingerprint.json). If none differs and the day is the same, the run stops there and nothing is recalculated. It
+    saves only the date of a source read again after a run that could not reach it (data/update_log.json), so the date of
+    the last good reading, which The Margin's monitor checks, is never older than it really is. The first run of each day
+    always goes through, so the page's date and its 30-day windows keep up.
 
 The rules it keeps
     A figure that fails a check, and that its own agency does not confirm, is not used. The last good figure stays, the run says so, and the run ends as failed
@@ -805,6 +807,16 @@ def main(argv):
     fp = fingerprint(today, held); old = json.load(open(fp_path)) if os.path.exists(fp_path) else {}
     what = [k for k in fp if fp[k] != old.get(k)]
     if not what and not force and not offline:
+        back = sorted(k for k in read_on if read_on[k] != (log.get('read_on') or {}).get(k))
+        if back:
+            # A source read again, after a run that could not reach it, is saved even when nothing else is new: the date of
+            # the last good reading (which The Margin's monitor checks) and the list of what is out of reach are then never
+            # older than they really are. Nothing is recalculated.
+            json.dump(dict(report, made=made.strftime('%Y-%m-%dT%H:%M:%SZ'), economy_read=made.strftime('%Y-%m-%dT%H:%M:%SZ') if economy else log.get('economy_read'),
+                           read_on=read_on, held_names=held, keys_held=log.get('keys_held') or []), open(log_path, 'w'), indent=1)
+            print(f"Nothing new since the run of {log.get('made', 'before')}, but read again: {', '.join(back)}. The dates are saved; nothing is recalculated.")
+            out('changed', 'true'); out('feed', 'false'); out('what', 'read again: ' + ', '.join(back))
+            return 0
         print(f"Nothing new since the run of {log.get('made', 'before')}: nothing is recalculated."); out('changed', 'false')
         return 0
     print('New: ' + (', '.join(what) if what else 'nothing (the run was asked for)'))

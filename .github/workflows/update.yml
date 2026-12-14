@@ -5,7 +5,8 @@ run-name: "${{ inputs.source == 'clock' && 'Check: outside clock' || github.even
 on:
   schedule:
     # Every hour. Polls are read on every run; the economic series when a release could be out (update.py, economy_due).
-    # If nothing the model reads has changed, the run ends there and nothing is saved.
+    # If nothing the model reads has changed, the run ends there and nothing is recalculated; only the date of a source
+    # read again after a run that could not reach it is saved.
     # GitHub starts scheduled runs late, sometimes by a good while, so the minute is only a rough one.
     - cron: "7 * * * *"
   repository_dispatch:
