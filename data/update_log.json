@@ -23,13 +23,7 @@
   "the two rules",
   "approval polls"
  ],
- "new": [
-  {
-   "series": "INDPRO",
-   "through": "2026-11",
-   "was": "2026-10"
-  }
- ],
+ "new": [],
  "held": [],
  "failed": [],
  "confirmed": [],
@@ -38,8 +32,8 @@
   "state": "same",
   "said": "the survey of 2026 Q4 is the one the outlook already holds; read by rule it would give jobs_a_month [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51] (entered: [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 50, 50, 50, 50, 50, 50])"
  },
- "made": "2026-12-16T14:24:02Z",
- "economy_read": "2026-12-16T14:24:02Z",
+ "made": "2026-12-17T01:23:22Z",
+ "economy_read": "2026-12-17T01:23:22Z",
  "read_on": {
   "economy": "2026-12-16",
   "polls": "2026-12-16"
