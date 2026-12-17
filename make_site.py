@@ -1,4 +1,4 @@
-"""Writes docs/index.html from site.html: the site's one page, self-contained (data, script and typefaces inside it).
+"""Writes docs/index.html from site.html: the site's one page, self-contained (data, script and typefaces inside it; only the visit counter loads from outside).
 The page is the forecast of the Primary Model and the two rules about the economy (forecast.py), its record, and the
 history of the call. What the page says in so many words is checked against the forecast before it is written.
 
