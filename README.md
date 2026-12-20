@@ -54,6 +54,12 @@ read as they stand today, after years of revisions. Of its two misses, 1956 is a
 Primary Model called right; in 2024 they missed too. Expect more misses from here: the first election the call has not
 seen is 2028.
 
+**The Method tab works the three tests through four past elections** (`EXAMPLES` in `make_site.py`): 2012, when all
+three said yes; 2020, when the economy said no to the Primary Model's pick; 1992, when the Primary Model said no to a
+good economy; and 2024, the miss the whole year's figures turned over. Their figures are the record's own, from
+`data/economy_rules.json` and `data/nh_primaries.csv`, and `make_site.py` checks what the page says of each before it
+is written, so a revision that made a sentence untrue stops the page instead of publishing it.
+
 ## The keys, kept for The Margin
 
 The fifty-two keys this site used to publish are no longer on it (since December 9, 2026; for a day before that they

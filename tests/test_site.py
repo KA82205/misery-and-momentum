@@ -17,7 +17,7 @@ def test_the_page_is_written_and_has_no_keys():
     assert os.path.exists(os.path.join(docs, 'index.html')) and all(os.path.exists(os.path.join(docs, 'data', n)) for n in ('forecast_2028.json', 'economy_rules.json'))
     assert '<title>Misery and Momentum</title>' in html and '{{' not in html
     data = json.loads(re.search(r'const DATA = (\{.*?\});\n', html, re.S).group(1))
-    assert set(data) == {'fc', 'history', 'turned', 'built'} and data['fc']['call'] in ('D', 'R', None)
+    assert set(data) == {'fc', 'history', 'turned', 'examples', 'built'} and data['fc']['call'] in ('D', 'R', None)
     assert [t['year'] for t in data['turned']] == [r['year'] for r in data['fc']['rows'] if r['pre_call'] != r['call']], 'each call the whole year turned over'
     assert re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', data['built']), 'the time the page was written, in UTC'
     assert all(f'id="{i}"' in html for i in ('mark', 'route', 'tabs', 'p-call', 'p-economy', 'p-primaries', 'p-record', 'p-method', 't-picks', 't-grid', 't-calls', 't-revisions')), 'the mark, the route map, the tabs and the tables are on the page'
@@ -42,6 +42,30 @@ def test_the_history_lists_each_change_to_the_call():
     assert H[2]['call_changes'][0].startswith("The Primary Model's call is in") and H[2]['pm'] is True
 
 
+def test_the_method_works_through_four_past_elections():
+    """The Method tab runs the three tests on four past elections: their figures are the record's own (the figures out by
+    each Election Day, data/economy_rules.json), and a page whose sentences about them are no longer true is not written."""
+    import copy
+    docs = tempfile.mkdtemp()
+    html = MS.main(docs=docs)
+    data = json.loads(re.search(r'const DATA = (\{.*?\});\n', html, re.S).group(1))
+    er = {r['year']: r for r in json.load(open(os.path.join(HERE, 'data', 'economy_rules.json')))['rows']}
+    assert [e['year'] for e in data['examples']] == list(MS.EXAMPLES) == [2012, 2020, 1992, 2024]
+    for e in data['examples']:
+        y = e['year']
+        assert e['pre'] == {k: er[y]['pre'][k] for k in ('misery', 'growth')} and e['tests'] == {k: er[y]['pre']['calls'][k] for k in ('misery', 'growth')}, y
+        assert e['full'] == {k: er[y][k] for k in ('misery', 'growth')}, y
+    assert 'id="examples"' in html and 'Four past elections, worked through' in html
+    fc = data['fc']; rows = copy.deepcopy(fc['rows'])
+    next(r for r in rows if r['year'] == 2020)['pm'] = False          # as if the Primary Model had picked Biden
+    try:
+        MS.examples(HERE, rows, er, data['turned'], fc['record']['published']['first'])
+        raise RuntimeError('a sentence that is no longer true was let through')
+    except AssertionError:
+        pass
+    shutil.rmtree(docs)
+
+
 def test_the_address_follows_the_repository_name():
     """GitHub Pages serves the site at ka82205.github.io/ and the repository's name, which changes from fifty-two-keys to
     misery-and-momentum: the share image, its address and the link to the code follow the name the run has."""
@@ -57,5 +81,7 @@ def test_the_address_follows_the_repository_name():
 
 
 if __name__ == '__main__':
-    test_the_page_is_written_and_has_no_keys(); test_the_history_lists_each_change_to_the_call(); test_the_address_follows_the_repository_name()
-    print('ok (the site: the page is written from the forecast with nothing from the keys, the history lists each change to the call, and the address follows the repository\'s name)')
+    test_the_page_is_written_and_has_no_keys(); test_the_history_lists_each_change_to_the_call(); test_the_method_works_through_four_past_elections()
+    test_the_address_follows_the_repository_name()
+    print('ok (the site: the page is written from the forecast with nothing from the keys, the history lists each change to the call, the method works '
+          'through four past elections on the record\'s own figures, and the address follows the repository\'s name)')

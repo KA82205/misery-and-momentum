@@ -1,10 +1,11 @@
 """Writes docs/index.html from site.html: the site's one page, self-contained (data, script and typefaces inside it; only the visit counter loads from outside).
-The page is the forecast of the Primary Model and the two rules about the economy (forecast.py), its record, and the
-history of the call. What the page says in so many words is checked against the forecast before it is written.
+The page is the forecast of the Primary Model and the two rules about the economy (forecast.py), its record, the
+history of the call, and how the call works, with four past elections worked through (EXAMPLES). What the page says in
+so many words is checked against the forecast before it is written.
 
     python make_site.py
 """
-import base64, json, os, shutil, sys
+import base64, csv, json, os, shutil, sys
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -14,6 +15,33 @@ import site_address as A                                                    # no
 SITE_NAME = 'Misery and Momentum'           # the site's name since December 2026
 SINCE = '2026-12-08'                        # the first archived run with a call
 PREFIXES = ('The forecast is now', 'The call', "The Primary Model's call", 'The chance that both rules')     # sentences about the call
+# the past elections the Method tab works through, in its order: all three tests say yes; the economy says no to a pick of
+# the Primary Model; the Primary Model says no to a good economy; and a miss, turned over by the whole year's figures
+EXAMPLES = (2012, 2020, 1992, 2024)
+
+
+def examples(root, rows, er, turned, first_published):
+    """The Method tab's worked examples: each year's figures out by Election Day (the record's), the whole year's, each
+    economic test's answer then, and the share of the New Hampshire primary won by the party in power's candidate. What
+    the page says of each is checked here, so that a revision of the figures that made a sentence untrue stops the page."""
+    nh = {int(r['year']): r for r in csv.DictReader(open(os.path.join(root, 'data', 'nh_primaries.csv')))}
+    by = {r['year']: r for r in rows}
+    out = [{'year': y, 'pre': {k: er[y]['pre'][k] for k in ('misery', 'growth')}, 'full': {k: er[y][k] for k in ('misery', 'growth')},
+            'tests': {k: er[y]['pre']['calls'][k] for k in ('misery', 'growth')}, 'nh': int(nh[y]['office_share'])} for y in EXAMPLES]
+    X = {e['year']: dict(by[e['year']], **e) for e in out}
+    yes = lambda x: x['pm'] and x['tests']['misery'] and x['tests']['growth']
+    a, b, c, d = (X[y] for y in EXAMPLES)
+    assert yes(a) and a['pre_call'] and a['won'], '2012: all three tests said yes for Obama, who won'
+    assert a['pre']['misery'][1] < a['pre']['misery'][0] and sum(er[y]['pre']['misery'][1] < a['pre']['misery'][1] for y in er if y != 2012) > (len(er) - 1) / 2, \
+        '2012: the misery index was higher than in most election years, but lower than the year before'
+    assert b['pm'] and not b['tests']['misery'] and not b['tests']['growth'] and not b['pre_call'] and not b['won'], \
+        '2020: the Primary Model picked Trump, both economic tests said no, and Biden won; the Primary Model alone missed it'
+    assert not c['pm'] and c['tests']['misery'] and c['tests']['growth'] and not c['pre_call'] and not c['won'] and c['year'] < first_published, \
+        '1992: both economic tests said yes for Bush, the Primary Model (its fit, before it was published) picked Clinton, who won'
+    assert c['pre']['growth'][0] < 0 < c['pre']['growth'][1], '1992: the economy was coming out of a recession'
+    assert yes(d) and d['pre_call'] and not d['won'] and not d['call'] and [t['changed'] for t in turned if t['year'] == 2024] == [['growth']] \
+        and d['full']['growth'][1] <= d['full']['growth'][0], "2024: all three said yes for Harris, Trump won, and the whole year's growth turned the call"
+    return out
 
 
 def history(index):
@@ -61,7 +89,10 @@ def main(root=HERE, docs=None, built=None):
     assert o.get('at') == '2028-11-01T16:00:00Z' and o.get('election_day') == '2028-11-07', 'the page says the official call is made at noon Eastern on November 1, 2028, a week before Election Day'
     assert [t['year'] for t in turned] == o.get('past', {}).get('flipped'), 'the record and the Forecast tab name the same years turned over'
 
-    payload = {'fc': fc, 'history': history(index), 'turned': turned, 'built': built or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}     # the page's "updated" time
+    ex = examples(root, fc['rows'], er, turned, fr['published']['first'])     # the Method tab's four past elections
+
+    payload = {'fc': fc, 'history': history(index), 'turned': turned, 'examples': ex,
+               'built': built or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}     # the page's "updated" time
     b64 = lambda name: base64.b64encode(open(os.path.join(root, 'fonts', name), 'rb').read()).decode()
     html = open(os.path.join(root, 'site.html')).read()
     for token, text in (('{{TITLE}}', SITE_NAME), ('{{SITE}}', A.SITE), ('{{CODE}}', A.CODE),

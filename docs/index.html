@@ -209,6 +209,42 @@ details.more > div p{margin:8px 0 0}
 dl.method{margin:18px 0 0;max-width:var(--col)}
 dl.method dt{font:800 17px/1.3 var(--sans);margin:22px 0 4px;display:flex;align-items:center;gap:10px}
 dl.method dd{margin:0}
+.block dl.method{margin-top:0}
+.block dl.method dt:first-child{margin-top:6px}
+.fine{margin:2px 0 0;padding-left:1.15em}
+.fine li{margin:4px 0 0}
+
+/* the method: the three tests, how they go together, and four past elections worked through */
+.tests{list-style:none;margin:18px 0 0;padding:0;max-width:var(--col)}
+.tests li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--hair)}
+.tests li:first-child{padding-top:0}
+.tests .bul{margin-top:1px}
+.tests h3{font-size:17px;line-height:1.35}
+.tests h3 span{display:block;font-weight:600;color:var(--ink-2)}
+.tests p{margin:6px 0 0}
+.addup{margin:18px 0 0;padding:4px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--hair);max-width:var(--col)}
+.addup p{display:flex;gap:12px;align-items:center;margin:0;padding:11px 0;max-width:none}
+.addup p + p{border-top:1px solid var(--hair)}
+.addup svg{flex:none}
+.exs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 0}
+.ex{border:2px solid var(--hair);border-radius:16px;padding:16px 18px 18px;min-width:0}
+.ex > header{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.ex .exy{font:800 30px/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.ex h3{font-size:17px}
+.ex .exwho{display:flex;align-items:center;margin:8px 0 0;font:600 14px/1.4 var(--sans);color:var(--ink-2);max-width:none}
+.exline{list-style:none;margin:16px 0 0;padding:0}
+.exline li{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:30px;padding:2px 0 14px 42px}
+.exline li > .bul{position:absolute;left:0;top:0}
+.exline li::before{content:"";position:absolute;left:12px;top:26px;bottom:-4px;width:6px;background:var(--c)}
+.exline .exn{font:700 15px/1.3 var(--sans);min-width:9.5em}
+.exline .pc{font-size:14px}
+.exline sup{font-size:10px;margin-left:1px}
+.exline li.exend{padding:6px 0 0 42px;min-height:34px}
+.exline li.exend::before{display:none}
+.exline li.exend .disc{position:absolute;left:-2px;top:0;width:34px;height:34px;font-size:16px;box-shadow:0 0 0 3px var(--ground),0 0 0 5.5px var(--ink)}
+.exres{display:inline-flex;align-items:center;gap:7px;font:600 15px/1.3 var(--sans)}
+.exres .missed{display:inline-block;font:800 12.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px 4px;border-radius:999px;border:2px dashed var(--ink)}
+.ex .exwhy{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--hair);font-size:15px;line-height:1.55;color:var(--ink-2);max-width:none}
 footer{margin:60px 0 0;padding:18px 0 40px;border-top:1px solid var(--hair);font:400 13.5px/1.55 var(--sans);color:var(--muted)}
 footer p{margin:6px 0 0;max-width:90ch}
 footer a{color:var(--muted)}
@@ -221,7 +257,7 @@ footer a{color:var(--muted)}
 }
 
 @media (max-width:760px){
-  .cards{grid-template-columns:1fr}
+  .cards,.exs{grid-template-columns:1fr}
   .when{display:none}
   .sub .short{display:inline}
 }
@@ -253,6 +289,8 @@ footer a{color:var(--muted)}
   .flip{grid-template-columns:1fr;padding:16px}
   #t-revisions th:nth-child(3),#t-revisions td:nth-child(3),#t-revisions th:nth-child(4),#t-revisions td:nth-child(4),#t-log th:nth-child(4),#t-log td:nth-child(4){display:none}
   .dots tbody th{min-width:97px}
+  .exline .exn{min-width:0;flex-basis:100%}
+  .ex{padding:14px 14px 16px}
   h1{gap:12px}
   h1 .status{margin:6px 0 0;display:flex;width:max-content}
   .dots td.count{font-size:12.5px;padding-left:8px}
@@ -363,25 +401,54 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
   </section>
 
   <section class="panel" role="tabpanel" id="p-method" aria-labelledby="tab-method" tabindex="0">
-    <h2>Method</h2>
-    <dl class="method">
-      <dt><span class="bul mini pm-c" aria-hidden="true">P</span><span class="bul mini mi-c" aria-hidden="true">M</span><span class="bul mini gr-c" aria-hidden="true">G</span>How the call works</dt>
-      <dd>Two published ideas, put together. Helmut Norpoth’s <a href="https://primarymodel.com/">Primary Model</a> reads how each party’s candidates did in the early primaries; two rules from William Bosshardt’s lesson for high-school economics classes, <a href="https://econedlink.org/resources/economic-misery-and-presidential-elections/">Economic Misery and Presidential Elections</a> (Council for Economic Education), read the economy. The party in power is favored only when the Primary Model and both rules favor it; otherwise the challenger is. Neither author joins the two: the combination was first tried on <a href="https://ka82205.github.io/the-margin/#research">The Margin’s Research tab</a> in 2026.</dd>
-      <dt>One call, no odds</dt>
-      <dd>The call names a party. The chances beside the two rules are about the economic figures, not about the election.</dd>
-      <dt><span class="bul mini pm-c" aria-hidden="true">P</span>Until the Primary Model is in</dt>
-      <dd>Norpoth publishes his 2028 call after the early primaries, and it is entered here by hand. Until then the call goes the way the economy points: a call for the challenger from the economy stands whatever he says, while a call for the party in power needs his pick of its nominee.</dd>
-      <dt><span class="bul mini mi-c" aria-hidden="true">M</span><span class="bul mini gr-c" aria-hidden="true">G</span>The figures</dt>
-      <dd>Consumer prices (all urban consumers, not seasonally adjusted) and the unemployment rate from the Bureau of Labor Statistics; real GDP per person and the population from the Bureau of Economic Analysis; all read through FRED, the Federal Reserve Bank of St. Louis. Each year’s inflation is the change in its average price level, and each figure is rounded to one decimal, as published, before it is compared. Until a year is over it is estimated from the official figures so far and the median forecasts of the Federal Reserve Bank of Philadelphia’s Survey of Professional Forecasters.</dd>
-      <dt>The official call</dt>
-      <dd>The call follows the latest figures until noon Eastern on Wednesday, November 1, 2028, a week before Election Day. The first update after that moment locks it as the official call, and it is never changed after. The Forecast tab has the countdown and the chance that the whole year’s figures turn it over.</dd>
-      <dt>What to keep in mind</dt>
-      <dd id="caveats"></dd>
-      <dt>Data and code</dt>
-      <dd><a href="data/forecast_2028.json">The forecast</a>, <a href="data/economy_rules.json">the two rules and their record</a>, <a href="data/economy_rules_log.csv">the estimate’s log</a>, <a href="archive/index.json">the archive of every run</a>, and <a href="https://github.com/KA82205/misery-and-momentum">the code</a>.</dd>
-      <dt>About</dt>
-      <dd>An independent, personal project, not affiliated with or endorsed by Helmut Norpoth, William Bosshardt or the Council for Economic Education.</dd>
-    </dl>
+    <h2>How the call works</h2>
+    <p class="lede">Three tests, each a yes-or-no question about the party that holds the White House. If all three say yes, that party is favored. If any one says no, the challenger is.</p>
+    <ol class="tests">
+      <li><span class="bul pm-c" aria-hidden="true">P</span><div><h3>Primary Model<span>Does it pick the nominee of the party in power?</span></h3>
+        <p>Helmut Norpoth’s <a href="https://primarymodel.com/">Primary Model</a> compares how the candidates did in their own parties’ early primaries: New Hampshire’s and, since 2008, South Carolina’s. The stronger showing usually wins in November. It also weighs how long the party in power has held the White House: a party usually keeps it after one term and loses it after two or more. Norpoth has published a pick before every election since 1996.</p></div></li>
+      <li><span class="bul mi-c" aria-hidden="true">M</span><div><h3>Misery index<span>Did it hold steady or fall?</span></h3>
+        <p>The misery index is inflation plus unemployment: 3% inflation and 4% unemployment make 7.0. It must be no higher in the election year than in the year before.</p></div></li>
+      <li><span class="bul gr-c" aria-hidden="true">G</span><div><h3>Growth<span>Did it speed up?</span></h3>
+        <p>Real GDP per person, what the economy produces per person after inflation, must grow faster in the election year than in the year before.</p></div></li>
+    </ol>
+    <div class="addup">
+      <p><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="var(--ink)"/><path d="M6.2 11.4l3.3 3.3 6.4-7" fill="none" stroke="var(--ground)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Three yeses:</b> the party in power is favored.</span></p>
+      <p><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="3.6 2.6"/><path d="M7.8 7.8l6.4 6.4M14.2 7.8l-6.4 6.4" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Any one no:</b> the challenger is favored. The tests are a checklist, not a score.</span></p>
+    </div>
+    <p class="notes">The two economic tests come from William Bosshardt’s lesson for high-school economics classes, <a href="https://econedlink.org/resources/economic-misery-and-presidential-elections/">Economic Misery and Presidential Elections</a> (Council for Economic Education). Joining them to the Primary Model was first tried on <a href="https://ka82205.github.io/the-margin/#research">The Margin’s Research tab</a> in 2026; neither author does it.</p>
+
+    <div class="block">
+      <h2 class="sub-h">Four past elections, worked through</h2>
+      <p>The same three tests on four past elections, read from the figures out by each Election Day. Each colored chip shows the party a test favored.</p>
+      <div class="exs" id="examples"></div>
+      <div class="notes" id="n-examples"></div>
+    </div>
+
+    <div class="block">
+      <h2 class="sub-h">How the 2028 call is made</h2>
+      <dl class="method">
+        <dt><span class="bul mini pm-c" aria-hidden="true">P</span>Until the Primary Model is in</dt>
+        <dd>Norpoth publishes his 2028 pick after the early primaries, and it is entered here by hand. Until then the economy decides on its own. The party in power is favored for now if the chance that both economic tests end up saying yes is 50% or more. Otherwise the challenger is favored, and no pick from the Primary Model can change that; only new figures can.</dd>
+        <dt><span class="bul mini mi-c" aria-hidden="true">M</span><span class="bul mini gr-c" aria-hidden="true">G</span>Estimates until the year is over</dt>
+        <dd>The economic tests compare all of 2028 with all of 2027, and the official figures for a whole year come out only after it ends. Until then each year is estimated from the official figures so far and, for the months still to come, the median forecasts of the Survey of Professional Forecasters. The percentages beside the two tests are the chance each ends up on the side shown. They are about the figures, not the election: the call itself names a party, with no odds.</dd>
+        <dt>The official call</dt>
+        <dd>The call follows the latest figures until noon Eastern on Wednesday, November 1, 2028, a week before Election Day. The first update after that moment locks it as the official call, and it is never changed after. Figures that come in after the vote can still turn it over, as in 2024: the Forecast tab has the countdown and the chance of that.</dd>
+      </dl>
+    </div>
+
+    <div class="block">
+      <h2 class="sub-h">The fine print</h2>
+      <dl class="method">
+        <dt>Where the figures come from</dt>
+        <dd>Consumer prices (all urban consumers, not seasonally adjusted) and the unemployment rate from the Bureau of Labor Statistics; real GDP per person and the population from the Bureau of Economic Analysis; all read through FRED, the Federal Reserve Bank of St. Louis. A year’s inflation is the change in its average price level. Each figure is rounded to one decimal, as published, before it is compared. The forecasts for months still to come are from the Federal Reserve Bank of Philadelphia’s Survey of Professional Forecasters.</dd>
+        <dt>What to keep in mind</dt>
+        <dd id="caveats"></dd>
+        <dt>Data and code</dt>
+        <dd><a href="data/forecast_2028.json">The forecast</a>, <a href="data/economy_rules.json">the two rules and their record</a>, <a href="data/economy_rules_log.csv">the estimate’s log</a>, <a href="archive/index.json">the archive of every run</a>, and <a href="https://github.com/KA82205/misery-and-momentum">the code</a>.</dd>
+        <dt>About</dt>
+        <dd>An independent, personal project, not affiliated with or endorsed by Helmut Norpoth, William Bosshardt or the Council for Economic Education.</dd>
+      </dl>
+    </div>
   </section>
 
   <footer>
@@ -390,7 +457,7 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
 </main>
 
 <script>
-const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 19, 2026","day":"2026-12-19","version":"2026.12b","since":"2026-12-08","party_in_power":"R","status":"provisional","why":"economy","favors_party_in_power":false,"call":"D","pm":null,"both":0.361,"economy":{"status":"estimate","years":{"2027":{"inflation":2.9,"unemployment":4.2,"misery":7.1,"growth":2.2,"months":0,"quarters":0},"2028":{"inflation":2.3,"unemployment":4.2,"misery":6.5,"growth":1.9,"months":0,"quarters":0}},"lean":{"misery":true,"growth":false,"loss_rule":false},"chance":{"misery":0.663,"growth":0.551,"loss_rule":0.749},"final":{"misery":false,"growth":false},"change":{"misery":-0.56,"growth":-0.3},"point":{"d_misery":-0.6,"d_growth":-0.3,"sd_misery":1.32,"sd_growth":2.37},"combos":{"both":0.361,"misery_only":0.301,"growth_only":0.087,"neither":0.251},"misses":{"misery":1.32,"growth":2.37,"n":101,"years":43,"from":1981},"calibration":{"misery":{"said":0.749,"came_true":0.796,"n":411},"growth":{"said":0.762,"came_true":0.762,"n":411}},"through":{"prices":"2026-11","output":"2026-07"},"survey":"2026Q4","survey_page":"https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters","ahead":{"misery":25,"growth":27},"final_by":"2029-01","population":0.24},"rows":[{"year":1952,"party":"D","nominee":"Stevenson","other":"Eisenhower","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"R"},{"year":1956,"party":"R","nominee":"Eisenhower","other":"Stevenson","won":true,"most_votes":true,"pm":true,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":false,"favored":"D"},{"year":1960,"party":"R","nominee":"Nixon","other":"Kennedy","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"D"},{"year":1964,"party":"D","nominee":"Johnson","other":"Goldwater","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"D"},{"year":1968,"party":"D","nominee":"Humphrey","other":"Nixon","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"R"},{"year":1972,"party":"R","nominee":"Nixon","other":"McGovern","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"R"},{"year":1976,"party":"R","nominee":"Ford","other":"Carter","won":false,"most_votes":false,"pm":false,"rules":true,"call":false,"pre_rules":true,"pre_call":false,"right":true,"favored":"D"},{"year":1980,"party":"D","nominee":"Carter","other":"Reagan","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"R"},{"year":1984,"party":"R","nominee":"Reagan","other":"Mondale","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"R"},{"year":1988,"party":"R","nominee":"Bush","other":"Dukakis","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"R"},{"year":1992,"party":"R","nominee":"Bush","other":"Clinton","won":false,"most_votes":false,"pm":false,"rules":true,"call":false,"pre_rules":true,"pre_call":false,"right":true,"favored":"D"},{"year":1996,"party":"D","nominee":"Clinton","other":"Dole","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"D"},{"year":2000,"party":"D","nominee":"Gore","other":"Bush","won":false,"most_votes":true,"pm":true,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"R"},{"year":2004,"party":"R","nominee":"Bush","other":"Kerry","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"R"},{"year":2008,"party":"R","nominee":"McCain","other":"Obama","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"D"},{"year":2012,"party":"D","nominee":"Obama","other":"Romney","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"D"},{"year":2016,"party":"D","nominee":"Clinton","other":"Trump","won":false,"most_votes":true,"pm":false,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"R"},{"year":2020,"party":"R","nominee":"Trump","other":"Biden","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"D"},{"year":2024,"party":"D","nominee":"Harris","other":"Trump","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_rules":true,"pre_call":true,"right":true,"favored":"R"}],"record":{"n":19,"first":1952,"last":2024,"call":18,"pm":15,"rules":16,"pre_call":17,"missed":{"call":[1956],"pm":[1960,2000,2020,2024],"rules":[1956,1976,1992],"pre_call":[1956,2024]},"published":{"first":1996,"n":8,"call":8,"pm":5,"pre_call":7},"caught":{"by_rules":[1960,2000,2020,2024],"by_pm":[1976,1992]},"split":[2000,2016]},"lesson":{"from":1960,"to":2016,"n":15,"misery":13,"growth":12,"positive":9,"loss_rule":[1960,1980,2000,2008,2016],"title":"Economic Misery and Presidential Elections","author":"William Bosshardt","publisher":"Council for Economic Education","url":"https://econedlink.org/resources/economic-misery-and-presidential-elections/"},"through":{"prices":"2026-11","unemployment":"2026-11","output":"2026-07"},"never_published":["2025-10"],"rules":{"n":19,"misery":14,"growth":15,"misses":{"misery":[1952,1956,1976,1992,2024],"growth":[1956,1968,1976,1992],"positive":[1952,1960,1968,1976,1992,2000,2016,2024]},"pre":{"misery":14,"growth":14,"changed":{"misery":[],"growth":[2024]}}},"log":[{"date":"2026-12-08","year":2028,"status":"estimate","survey":"2026Q4","prices_through":"2026-10","output_through":"2026-07","misery_before":7.4,"misery":6.5,"growth_before":2.2,"growth":1.9,"misery_keeps":true,"misery_chance":0.738,"growth_keeps":false,"growth_chance":0.551,"loss_rule":false,"loss_rule_chance":0.804},{"date":"2026-12-10","year":2028,"status":"estimate","survey":"2026Q4","prices_through":"2026-11","output_through":"2026-07","misery_before":7.1,"misery":6.5,"growth_before":2.2,"growth":1.9,"misery_keeps":true,"misery_chance":0.663,"growth_keeps":false,"growth_chance":0.551,"loss_rule":false,"loss_rule_chance":0.749}],"official":{"at":"2028-11-01T16:00:00Z","election_day":"2028-11-07","horizon":3,"made":null,"flip":0.041,"flip_needs_pm":true,"at_call":{"misery":0.19,"growth":0.29,"n":90,"years":45},"past":{"n":19,"flipped":[2024]}}},"history":[{"made":"2026-12-09T03:40:46Z","file":"2026-12-09T034046Z.json","call":"D","call_status":"provisional","pm":null,"both":0.381,"official":null,"call_changes":["The forecast is now the call of the Primary Model and the two rules about the economy."]},{"made":"2026-12-10T14:24:24Z","file":"2026-12-10T142424Z.json","call":"D","call_status":"provisional","pm":null,"both":0.362,"official":null,"call_changes":["The chance that both rules favor the Republicans: 36%, from 38%."]}],"turned":[{"year":2024,"pre":{"misery":[8.0,7.0],"growth":[1.9,2.1]},"full":{"misery":[7.7,6.9],"growth":[2.1,2.0]},"changed":["growth"]}],"built":"2026-12-20T01:24:57Z"};
+const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 19, 2026","day":"2026-12-19","version":"2026.12b","since":"2026-12-08","party_in_power":"R","status":"provisional","why":"economy","favors_party_in_power":false,"call":"D","pm":null,"both":0.361,"economy":{"status":"estimate","years":{"2027":{"inflation":2.9,"unemployment":4.2,"misery":7.1,"growth":2.2,"months":0,"quarters":0},"2028":{"inflation":2.3,"unemployment":4.2,"misery":6.5,"growth":1.9,"months":0,"quarters":0}},"lean":{"misery":true,"growth":false,"loss_rule":false},"chance":{"misery":0.663,"growth":0.551,"loss_rule":0.749},"final":{"misery":false,"growth":false},"change":{"misery":-0.56,"growth":-0.3},"point":{"d_misery":-0.6,"d_growth":-0.3,"sd_misery":1.32,"sd_growth":2.37},"combos":{"both":0.361,"misery_only":0.301,"growth_only":0.087,"neither":0.251},"misses":{"misery":1.32,"growth":2.37,"n":101,"years":43,"from":1981},"calibration":{"misery":{"said":0.749,"came_true":0.796,"n":411},"growth":{"said":0.762,"came_true":0.762,"n":411}},"through":{"prices":"2026-11","output":"2026-07"},"survey":"2026Q4","survey_page":"https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters","ahead":{"misery":25,"growth":27},"final_by":"2029-01","population":0.24},"rows":[{"year":1952,"party":"D","nominee":"Stevenson","other":"Eisenhower","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"R"},{"year":1956,"party":"R","nominee":"Eisenhower","other":"Stevenson","won":true,"most_votes":true,"pm":true,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":false,"favored":"D"},{"year":1960,"party":"R","nominee":"Nixon","other":"Kennedy","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"D"},{"year":1964,"party":"D","nominee":"Johnson","other":"Goldwater","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"D"},{"year":1968,"party":"D","nominee":"Humphrey","other":"Nixon","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"R"},{"year":1972,"party":"R","nominee":"Nixon","other":"McGovern","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"R"},{"year":1976,"party":"R","nominee":"Ford","other":"Carter","won":false,"most_votes":false,"pm":false,"rules":true,"call":false,"pre_rules":true,"pre_call":false,"right":true,"favored":"D"},{"year":1980,"party":"D","nominee":"Carter","other":"Reagan","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"R"},{"year":1984,"party":"R","nominee":"Reagan","other":"Mondale","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"R"},{"year":1988,"party":"R","nominee":"Bush","other":"Dukakis","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"R"},{"year":1992,"party":"R","nominee":"Bush","other":"Clinton","won":false,"most_votes":false,"pm":false,"rules":true,"call":false,"pre_rules":true,"pre_call":false,"right":true,"favored":"D"},{"year":1996,"party":"D","nominee":"Clinton","other":"Dole","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"D"},{"year":2000,"party":"D","nominee":"Gore","other":"Bush","won":false,"most_votes":true,"pm":true,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"R"},{"year":2004,"party":"R","nominee":"Bush","other":"Kerry","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"R"},{"year":2008,"party":"R","nominee":"McCain","other":"Obama","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"D"},{"year":2012,"party":"D","nominee":"Obama","other":"Romney","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_rules":true,"pre_call":true,"right":true,"favored":"D"},{"year":2016,"party":"D","nominee":"Clinton","other":"Trump","won":false,"most_votes":true,"pm":false,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"R"},{"year":2020,"party":"R","nominee":"Trump","other":"Biden","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_rules":false,"pre_call":false,"right":true,"favored":"D"},{"year":2024,"party":"D","nominee":"Harris","other":"Trump","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_rules":true,"pre_call":true,"right":true,"favored":"R"}],"record":{"n":19,"first":1952,"last":2024,"call":18,"pm":15,"rules":16,"pre_call":17,"missed":{"call":[1956],"pm":[1960,2000,2020,2024],"rules":[1956,1976,1992],"pre_call":[1956,2024]},"published":{"first":1996,"n":8,"call":8,"pm":5,"pre_call":7},"caught":{"by_rules":[1960,2000,2020,2024],"by_pm":[1976,1992]},"split":[2000,2016]},"lesson":{"from":1960,"to":2016,"n":15,"misery":13,"growth":12,"positive":9,"loss_rule":[1960,1980,2000,2008,2016],"title":"Economic Misery and Presidential Elections","author":"William Bosshardt","publisher":"Council for Economic Education","url":"https://econedlink.org/resources/economic-misery-and-presidential-elections/"},"through":{"prices":"2026-11","unemployment":"2026-11","output":"2026-07"},"never_published":["2025-10"],"rules":{"n":19,"misery":14,"growth":15,"misses":{"misery":[1952,1956,1976,1992,2024],"growth":[1956,1968,1976,1992],"positive":[1952,1960,1968,1976,1992,2000,2016,2024]},"pre":{"misery":14,"growth":14,"changed":{"misery":[],"growth":[2024]}}},"log":[{"date":"2026-12-08","year":2028,"status":"estimate","survey":"2026Q4","prices_through":"2026-10","output_through":"2026-07","misery_before":7.4,"misery":6.5,"growth_before":2.2,"growth":1.9,"misery_keeps":true,"misery_chance":0.738,"growth_keeps":false,"growth_chance":0.551,"loss_rule":false,"loss_rule_chance":0.804},{"date":"2026-12-10","year":2028,"status":"estimate","survey":"2026Q4","prices_through":"2026-11","output_through":"2026-07","misery_before":7.1,"misery":6.5,"growth_before":2.2,"growth":1.9,"misery_keeps":true,"misery_chance":0.663,"growth_keeps":false,"growth_chance":0.551,"loss_rule":false,"loss_rule_chance":0.749}],"official":{"at":"2028-11-01T16:00:00Z","election_day":"2028-11-07","horizon":3,"made":null,"flip":0.041,"flip_needs_pm":true,"at_call":{"misery":0.19,"growth":0.29,"n":90,"years":45},"past":{"n":19,"flipped":[2024]}}},"history":[{"made":"2026-12-09T03:40:46Z","file":"2026-12-09T034046Z.json","call":"D","call_status":"provisional","pm":null,"both":0.381,"official":null,"call_changes":["The forecast is now the call of the Primary Model and the two rules about the economy."]},{"made":"2026-12-10T14:24:24Z","file":"2026-12-10T142424Z.json","call":"D","call_status":"provisional","pm":null,"both":0.362,"official":null,"call_changes":["The chance that both rules favor the Republicans: 36%, from 38%."]}],"turned":[{"year":2024,"pre":{"misery":[8.0,7.0],"growth":[1.9,2.1]},"full":{"misery":[7.7,6.9],"growth":[2.1,2.0]},"changed":["growth"]}],"examples":[{"year":2012,"pre":{"misery":[12.1,10.3],"growth":[0.8,1.7]},"full":{"misery":[12.1,10.2],"growth":[0.8,1.5]},"tests":{"misery":true,"growth":true},"nh":81},{"year":2020,"pre":{"misery":[5.4,9.7],"growth":[1.8,-2.9]},"full":{"misery":[5.5,9.3],"growth":[2.0,-2.5]},"tests":{"misery":false,"growth":false},"nh":86},{"year":1992,"pre":{"misery":[11.5,10.5],"growth":[-1.8,1.9]},"full":{"misery":[11.1,10.5],"growth":[-1.4,2.2]},"tests":{"misery":true,"growth":true},"nh":53},{"year":2024,"pre":{"misery":[8.0,7.0],"growth":[1.9,2.1]},"full":{"misery":[7.7,6.9],"growth":[2.1,2.0]},"tests":{"misery":true,"growth":true},"nh":64}],"built":"2026-12-20T01:27:28Z"};
 (function () {
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -661,9 +728,42 @@ const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 19, 2026",
     '<p><sup>1</sup> Won the Electoral College and lost the national vote.</p>' +
     TURNED.map(t => { const r = byYear[t.year]; return '<p><sup>2</sup> After-election revision' + (TURNED.length > 1 ? ', ' + t.year : '') + ': the pre-election forecast was ' + esc(nom(r, r.pre_call)) + '; after the whole year’s figures were revised, it was ' + esc(nom(r, r.call)) + '.</p>'; }).join('');
 
+  // ---------------------------------------------------------------- method: four past elections, worked through
+  // Each one's figures are the record's own (the figures out by Election Day, and the whole year's for 2024's turn); what
+  // its sentences say is checked against them in make_site.py before the page is written.
+  const EX = (DATA.examples || []).filter(e => byYear[e.year]);
+  const num = (v, u) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + (u || '');
+  const moved = (p, u) => (p[1] > p[0] ? 'up' : p[1] < p[0] ? 'down' : 'level') + ', ' + num(p[0], u) + ' to ' + num(p[1], u);
+  const exTick = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="var(--ink)"/><path d="M6.2 11.4l3.3 3.3 6.4-7" fill="none" stroke="var(--ground)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const STORY = {
+    2012: {title: 'All three say yes', why: (r, e) => 'At ' + num(e.pre.misery[1]) + ' the misery index was higher than in most election years, but lower than the year before, and the test asks only which way it moved. All three said yes, so the ' + PN[r.party] + ' were favored.'},
+    2020: {title: 'The economy overrules the primaries', why: (r, e) => esc(r.nominee) + ' took ' + e.nh + '% in New Hampshire’s primary, and the Primary Model picked him. Then the pandemic hit, and both economic tests said no; one would have been enough. On its own, the Primary Model missed this one.'},
+    1992: {title: 'The primaries overrule the economy', why: (r, e) => 'The economy was coming out of a recession, and both economic tests said yes for ' + esc(r.nominee) + '. But he won only ' + e.nh + '% in New Hampshire’s primary, against Pat Buchanan, and the Primary Model picked ' + esc(r.other) + '. On their own, the two economic tests missed this one.'},
+    2024: {title: 'A miss: the figures moved after the vote', why: (r, e) => 'On the figures out by Election Day, all three said yes, so the call was ' + esc(r.nominee) + '. ' + esc(r.other) + ' won. The whole year’s figures, out after the vote and revised since, put growth at ' + num(e.full.growth[1], '%') + ' against ' + num(e.full.growth[0], '%') +
+      ': a no, which turns the call to ' + esc(r.other) + '. <a href="#forecast">The Forecast tab</a> gives the chance of a flip like this in ' + Y + '.'}};
+  const exRow = (cls, letter, name, yes, k, text) => '<li class="' + cls + '"><span class="bul" aria-hidden="true">' + letter + '</span><span class="exn">' + name + ': ' + (yes ? 'yes' : 'no') + '</span>' +
+    '<span class="pc ' + k.toLowerCase() + '">' + pb(k) + '<span class="sr">Favors the ' + PN[k] + ': </span>' + text + '</span></li>';
+  $('examples').innerHTML = EX.map(e => {
+    const r = byYear[e.year], s = STORY[e.year] || {}, sd = v => v ? r.party : (r.party === 'R' ? 'D' : 'R'), ck = sd(r.pre_call), ok = r.pre_call === r.won;
+    return '<article class="ex"><header><span class="exy">' + r.year + '</span><h3>' + esc(s.title || '') + '</h3></header>' +
+      '<p class="exwho">' + pb(r.party) + PN[r.party] + ' in power: ' + esc(r.nominee) + ' against ' + esc(r.other) + '</p><ol class="exline">' +
+      exRow('pm-c', 'P', 'Primary Model', r.pm, sd(r.pm), 'picks ' + esc(nom(r, r.pm)) + (r.year < FR.published.first ? '<sup>1</sup>' : '')) +
+      exRow('mi-c', 'M', 'Misery index', e.tests.misery, sd(e.tests.misery), moved(e.pre.misery)) +
+      exRow('gr-c', 'G', 'Growth', e.tests.growth, sd(e.tests.growth), moved(e.pre.growth, '%')) +
+      '<li class="exend"><span class="disc ' + ck.toLowerCase() + '" aria-hidden="true">' + ck + '</span><span class="exn">The call: ' + esc(nom(r, r.pre_call)) + '</span><span class="exres">' +
+        (ok ? exTick : '<span class="missed">Missed</span>') + esc(nom(r, r.won)) + ' won</span></li></ol>' +
+      (s.why ? '<p class="exwhy">' + s.why(r, e) + '</p>' : '') + '</article>';
+  }).join('');
+  $('n-examples').innerHTML = '<p>Figures as the record reads them: inflation and unemployment for January to September and growth for the first three quarters, each against the same months a year before, as they stand today.</p>' +
+    (EX.some(e => e.year < FR.published.first) ? '<p><sup>1</sup> Before ' + FR.published.first + ', the Primary Model’s pick is its fit to past elections, as Norpoth reports it; from ' + FR.published.first + ', the forecast he published before the vote.</p>' : '') +
+    '<p>All ' + word(FR.n) + ' elections since ' + FR.first + ' are on <a href="#record">the Record tab</a>.</p>';
+
   // ---------------------------------------------------------------- method: what to keep in mind
-  $('caveats').innerHTML = 'It is a back-test put together in 2026: its ' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day, and ' + FR.call + ' of ' + FR.n + ' on the figures revised since, is a fit to the past. ' +
-    'Of its two misses, 1956 is an election Lichtman’s keys and the Primary Model both called right; in 2024 they missed too. ' + cap(word(FR.n)) + ' elections is a small record. The rules compare all of ' + Y + ' with all of ' + (Y - 1) + ', and the official figures for the whole year come out after the vote, so the call on Election Day rests partly on the forecasters’ survey.';
+  $('caveats').innerHTML = '<ul class="fine">' + [
+    'It is a back-test, put together in 2026. Its ' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day, and ' + FR.call + ' of ' + FR.n + ' on the figures revised since, is a fit to the past.',
+    cap(word(FR.n)) + ' elections is a small record.',
+    'Of its two misses, 1956 is an election Lichtman’s keys and the Primary Model both called right; in 2024 they missed too.',
+    'The tests compare all of ' + Y + ' with all of ' + (Y - 1) + ', and the official figures for the whole year come out after the vote, so the call on Election Day rests partly on the forecasters’ survey.'].map(t => '<li>' + t + '</li>').join('') + '</ul>';
 
   // ---------------------------------------------------------------- tabs
   const TABS = ['call', 'forecast', 'economy', 'primaries', 'record', 'method'];
