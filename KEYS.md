@@ -53,12 +53,12 @@ The count is closed on **August 1, 2028**, on the figures published by then. Eve
 
 | Key | Asks | Compares | Sign | With | Tie | Reads | First possible call | By hand |
 |---|---|---|---|---|---|---|---|---|
-| C01 | At least half approve of the president | approval in polls finished in June 2028 (May if there are none) | >= | 50% | yes | api.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
-| C02 | More approve than disapprove | approval in the June 2028 polls | > | disapproval in the same polls | no | api.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
-| C03 | Approval is higher than a year ago | approval in the June 2028 polls | > | approval in the June 2027 polls | no | api.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
-| C04 | Approval is higher than at the midterms | approval in the June 2028 polls | > | approval in polls finished in October and November 2026 | no | api.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
-| C05 | Approval is higher than in January | approval in the June 2028 polls | > | approval in the January 2028 polls (December 2027 if there are none) | no | api.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
-| C06 | Fewer than half disapprove | disapproval in the June 2028 polls | < | 50% | no | api.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
+| C01 | At least half approve of the president | approval in polls finished in June 2028 (May if there are none) | >= | 50% | yes | polling.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
+| C02 | More approve than disapprove | approval in the June 2028 polls | > | disapproval in the same polls | no | polling.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
+| C03 | Approval is higher than a year ago | approval in the June 2028 polls | > | approval in the June 2027 polls | no | polling.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
+| C04 | Approval is higher than at the midterms | approval in the June 2028 polls | > | approval in polls finished in October and November 2026 | no | polling.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
+| C05 | Approval is higher than in January | approval in the June 2028 polls | > | approval in the January 2028 polls (December 2027 if there are none) | no | polling.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
+| C06 | Fewer than half disapprove | disapproval in the June 2028 polls | < | 50% | no | polling.votehub.com/polls?poll_type=approval (VoteHub) | July 8, 2028, a week after the month ends | nothing |
 
 ## D. Party strength
 

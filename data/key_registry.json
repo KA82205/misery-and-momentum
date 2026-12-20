@@ -1655,7 +1655,7 @@
     {
      "name": "approval",
      "series": [
-      "api.votehub.com/polls?poll_type=approval"
+      "polling.votehub.com/polls?poll_type=approval"
      ],
      "what": "approval of the president in polls of all adults, each pollster's own average, then the average of pollsters",
      "published_by": "VoteHub",
@@ -1666,7 +1666,7 @@
      "licence": "VoteHub poll list, used with credit"
     }
    ],
-   "read_through": "https://api.votehub.com/polls",
+   "read_through": "https://polling.votehub.com/polls",
    "window_closes": "June 30, 2028",
    "earliest_call": "July 8, 2028, a week after the month ends",
    "count_closes": "August 1, 2028",
@@ -1700,7 +1700,7 @@
     {
      "name": "approval",
      "series": [
-      "api.votehub.com/polls?poll_type=approval"
+      "polling.votehub.com/polls?poll_type=approval"
      ],
      "what": "approval of the president in polls of all adults, each pollster's own average, then the average of pollsters",
      "published_by": "VoteHub",
@@ -1711,7 +1711,7 @@
      "licence": "VoteHub poll list, used with credit"
     }
    ],
-   "read_through": "https://api.votehub.com/polls",
+   "read_through": "https://polling.votehub.com/polls",
    "window_closes": "June 30, 2028",
    "earliest_call": "July 8, 2028, a week after the month ends",
    "count_closes": "August 1, 2028",
@@ -1745,7 +1745,7 @@
     {
      "name": "approval",
      "series": [
-      "api.votehub.com/polls?poll_type=approval"
+      "polling.votehub.com/polls?poll_type=approval"
      ],
      "what": "approval of the president in polls of all adults, each pollster's own average, then the average of pollsters",
      "published_by": "VoteHub",
@@ -1756,7 +1756,7 @@
      "licence": "VoteHub poll list, used with credit"
     }
    ],
-   "read_through": "https://api.votehub.com/polls",
+   "read_through": "https://polling.votehub.com/polls",
    "window_closes": "June 30, 2028",
    "earliest_call": "July 8, 2028, a week after the month ends",
    "count_closes": "August 1, 2028",
@@ -1790,7 +1790,7 @@
     {
      "name": "approval",
      "series": [
-      "api.votehub.com/polls?poll_type=approval"
+      "polling.votehub.com/polls?poll_type=approval"
      ],
      "what": "approval of the president in polls of all adults, each pollster's own average, then the average of pollsters",
      "published_by": "VoteHub",
@@ -1801,7 +1801,7 @@
      "licence": "VoteHub poll list, used with credit"
     }
    ],
-   "read_through": "https://api.votehub.com/polls",
+   "read_through": "https://polling.votehub.com/polls",
    "window_closes": "June 30, 2028",
    "earliest_call": "July 8, 2028, a week after the month ends",
    "count_closes": "August 1, 2028",
@@ -1835,7 +1835,7 @@
     {
      "name": "approval",
      "series": [
-      "api.votehub.com/polls?poll_type=approval"
+      "polling.votehub.com/polls?poll_type=approval"
      ],
      "what": "approval of the president in polls of all adults, each pollster's own average, then the average of pollsters",
      "published_by": "VoteHub",
@@ -1846,7 +1846,7 @@
      "licence": "VoteHub poll list, used with credit"
     }
    ],
-   "read_through": "https://api.votehub.com/polls",
+   "read_through": "https://polling.votehub.com/polls",
    "window_closes": "June 30, 2028",
    "earliest_call": "July 8, 2028, a week after the month ends",
    "count_closes": "August 1, 2028",
@@ -1880,7 +1880,7 @@
     {
      "name": "approval",
      "series": [
-      "api.votehub.com/polls?poll_type=approval"
+      "polling.votehub.com/polls?poll_type=approval"
      ],
      "what": "approval of the president in polls of all adults, each pollster's own average, then the average of pollsters",
      "published_by": "VoteHub",
@@ -1891,7 +1891,7 @@
      "licence": "VoteHub poll list, used with credit"
     }
    ],
-   "read_through": "https://api.votehub.com/polls",
+   "read_through": "https://polling.votehub.com/polls",
    "window_closes": "June 30, 2028",
    "earliest_call": "July 8, 2028, a week after the month ends",
    "count_closes": "August 1, 2028",

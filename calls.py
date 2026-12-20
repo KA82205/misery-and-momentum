@@ -66,7 +66,7 @@ SOURCES = {
                licence='S&P Dow Jones Indices, through FRED: the daily closes may be read and not republished in bulk; only monthly averages are kept here'),
     'state': dict(ids=['(state)PHCI, 50 series'], what='state coincident indexes', by='Federal Reserve Bank of Philadelphia', units='index', every='month', out='about four weeks after the month ends',
                   revised='with every release', url='https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/state-coincident-indexes'),
-    'approval': dict(ids=['api.votehub.com/polls?poll_type=approval'], what="approval of the president in polls of all adults, each pollster's own average, then the average of pollsters",
+    'approval': dict(ids=['polling.votehub.com/polls?poll_type=approval'], what="approval of the president in polls of all adults, each pollster's own average, then the average of pollsters",
                      by='VoteHub', units='percent', every='poll', out='as polls are published; read every hour', revised='a poll can be corrected by its pollster', url='https://votehub.com/polls/',
                      licence='VoteHub poll list, used with credit'),
     'seats': dict(ids=['data/congress_seats.csv'], what='House and Senate seats by party when each Congress begins', by='Clerk of the House and the Senate Historical Office', units='seats', every='two years',
@@ -178,7 +178,7 @@ def registry():
             'sources': [{'name': s, 'series': SOURCES[s]['ids'], 'what': SOURCES[s]['what'], 'published_by': SOURCES[s]['by'], 'units': SOURCES[s]['units'], 'link': SOURCES[s]['url'],
                          'comes_out': SOURCES[s]['out'], 'revised': SOURCES[s]['revised'], 'licence': SOURCES[s]['licence']} for s in src],
             'read_through': ('https://api.stlouisfed.org/fred/series/observations (with a key), or the download link on each series page (without one)' if g in 'AB'
-                             else 'https://api.votehub.com/polls' if g == 'C' else 'a file in this repository, entered by hand'),
+                             else 'https://polling.votehub.com/polls' if g == 'C' else 'a file in this repository, entered by hand'),
         }
         if mutable:
             what = {'A': 'June 2028', 'B': 'June 2028', 'C': 'June 2028'}[g]
