@@ -247,7 +247,11 @@ dl.method dd{margin:0}
 .ex .exwhy{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--hair);font-size:15px;line-height:1.55;color:var(--ink-2);max-width:none}
 footer{margin:60px 0 0;padding:18px 0 40px;border-top:1px solid var(--hair);font:400 13.5px/1.55 var(--sans);color:var(--muted)}
 footer p{margin:6px 0 0;max-width:90ch}
-footer .foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:16px}
+footer .coffee{display:inline-flex;align-items:center;gap:9px;padding:11px 18px 11px 16px;border-radius:999px;background:var(--ink);color:var(--ground);font:600 15px/1 var(--sans);text-decoration:none}
+footer .coffee svg{width:20px;height:20px;flex:none}
+footer .coffee:hover{opacity:.86}
+footer .coffee:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 footer a{color:var(--muted)}
 
 /* the one moment: the route's lines draw in as the page opens */
@@ -454,7 +458,7 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
 
   <footer>
     <p>Misery and Momentum, an independent project. Sister sites: <a href="https://ka82205.github.io/the-margin/">The Margin</a>, a forecast with chances for every state, and <a href="https://ka82205.github.io/tipping-point/">Tipping Point</a>, which runs two published academic models. Neither feeds the call here.</p>
-    <p class="foot-links"><a href="https://www.linkedin.com/in/kleinahmetaj/" target="_blank" rel="noopener noreferrer">Contact</a><a href="https://buymeacoffee.com/kleinahmetaj" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p>
+    <p class="foot-links"><a class="coffee" href="https://buymeacoffee.com/kleinahmetaj" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 9h11v4.5A5.5 5.5 0 0 1 10.5 19 5.5 5.5 0 0 1 5 13.5z"/><path d="M16 10.5h1.2a2.8 2.8 0 0 1 0 5.6h-1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.3 3.2c-.8 1 .8 1.6 0 2.8M12.3 3.2c-.8 1 .8 1.6 0 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Buy me a coffee</a><a href="https://www.linkedin.com/in/kleinahmetaj/" target="_blank" rel="noopener noreferrer">Contact</a></p>
   </footer>
 </main>
 
