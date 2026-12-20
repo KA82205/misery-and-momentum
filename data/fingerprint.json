@@ -12,7 +12,7 @@
  "locked_keys.csv": "0c7c9208e8fdcd94",
  "run_2028.py": "f4ed08033fdd6a91",
  "build.py": "39239e82b11dddfc",
- "calls.py": "4b3973130fea3069",
+ "calls.py": "34430ab84d0c3685",
  "data/congress_seats.csv": "1adbaa892c7657a9",
  "data/nh_primaries.csv": "5c125165db053c70",
  "data/primaries.json": "3135f202a4a2a9a6",
@@ -24,6 +24,6 @@
  "data/economy/spf.csv": "74877988faa2854a",
  "economy_rules.py": "3175ca124b8777f4",
  "forecast.py": "bce2e5b15034b215",
- "site.html": "e86cb7297132181d",
- "make_site.py": "dd9d44979f2d6869"
+ "site.html": "a063180e06351ee4",
+ "make_site.py": "f21a417a0a01bcee"
 }
