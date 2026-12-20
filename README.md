@@ -346,7 +346,7 @@ Sources: [Survey of Professional Forecasters, fourth quarter 2026](https://www.p
 [oil futures strip of October 15, 2026](https://baratelliinstitute.com/oil-futures-curve);
 [Surveys of Consumers](https://www.sca.isr.umich.edu/);
 [market close of November 20, 2026](https://investrade.com/market-review-november-20-2026/);
-VoteHub's listing of approval polls (api.votehub.com); RealClearPolitics averages for
+VoteHub's listing of approval polls (polling.votehub.com); RealClearPolitics averages for
 the [Republican](https://www.realclearpolling.com/polls/president/republican-primary/2028/national) and
 [Democratic](https://www.realclearpolling.com/polls/president/democratic-primary/2028/national) nominations, and New Hampshire
 ([Republican](https://www.realclearpolling.com/polls/president/republican-primary/2028/new-hampshire),
@@ -668,7 +668,7 @@ requests and can be put on any static host as it is.
   to score the two state keys.
 - `data/fred_md_2026-09.csv`: the FRED-MD monthly database, September 2026 vintage, as shared at
   https://github.com/ThevinSilva/Fred-MD. Used only by the run ahead.
-- `data/approval_polls.json`: polls of presidential approval as listed by VoteHub (api.votehub.com), refreshed by `update.py`.
+- `data/approval_polls.json`: polls of presidential approval as listed by VoteHub (polling.votehub.com), refreshed by `update.py`.
   Only polls of all adults count toward the reading; campaign and party internals are left out.
 - `data/outlook.json`: the forecasters' outlook and its date, the odds for the approval and nomination keys, and the
   keys already settled with the reason for each. Entered by hand.

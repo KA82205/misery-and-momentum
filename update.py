@@ -12,7 +12,7 @@ A second source
     and the run says so. See SECOND below.
 
 What it reads, and when
-    VoteHub (api.votehub.com)    polls of presidential approval: on every run
+    VoteHub polling API          polls of presidential approval: on every run
     Philadelphia Fed             the Survey of Professional Forecasters' table of median forecasts, for the outlook
                                  (outlook.py): with the economic series. Only a later survey replaces the outlook
     FRED and the Philadelphia    the figures for the forecast's two rules about the economy (economy_rules.py): consumer
@@ -53,7 +53,9 @@ D = os.path.join(HERE, 'data')
 ARCHIVE = os.path.join(HERE, 'archive')
 FRED = 'https://fred.stlouisfed.org/graph/fredgraph.csv'
 FRED_API = 'https://api.stlouisfed.org/fred/series/observations'
-VOTEHUB = 'https://api.votehub.com/polls?poll_type=approval&subject=donald-trump'
+VOTEHUB = 'https://polling.votehub.com/polls?poll_type=approval&subject=Donald%20Trump'     # VoteHub moved its polling API here from api.votehub.com in December 2026
+VOTEHUB_LABEL = 'VoteHub, polling.votehub.com/polls?poll_type=approval&subject=Donald Trump'
+VOTEHUB_PAGE = 500                                     # polls asked for at a time: the list gives 50 unless asked for more, and refuses a very large page
 AGENT = {'User-Agent': 'misery-and-momentum/1.0 (update)'}
 FIRST = '2025-12-01'                                   # the first month kept in data/latest_monthly.csv
 ET = ZoneInfo('America/New_York')
@@ -481,11 +483,34 @@ def trim(p):
             'n': p.get('sample_size'), 'approve': a.get('approve'), 'disapprove': a.get('disapprove'), 'internal': bool(p.get('internal')), 'url': p.get('url')}
 
 
+def votehub_polls():
+    """Every approval poll of the president in VoteHub's list. The list comes newest first, a page at a time, with the number
+    it holds in all: a list that comes up short of that is an error, never a smaller list. A poll added while the pages are
+    being read can push one onto the next page, so a short count is read once more before it is given up."""
+    for attempt in (1, 2):
+        got, total = [], 0
+        for _ in range(40):
+            data = json.loads(get(f'{VOTEHUB}&limit={VOTEHUB_PAGE}&offset={len(got)}'))
+            items, total = data['items'], int(data['total'])
+            got += items
+            if not items or len(got) >= total:
+                break
+        out, seen = [], set()
+        for p in got:                                                       # a poll that comes twice is one poll
+            if p.get('id') is not None:
+                if p['id'] in seen:
+                    continue
+                seen.add(p['id'])
+            out.append(p)
+        if len(out) >= total:
+            return out
+    raise ValueError(f'VoteHub lists {total} polls and gave {len(out)}')
+
+
 def refresh_polls(path, today, trust, report):
     held = json.load(open(path))
     try:
-        data = json.loads(get(VOTEHUB))
-        raw = data['polls'] if isinstance(data, dict) else data
+        raw = votehub_polls()
         polls = [trim(p) for p in raw if p.get('poll_type') == 'approval' and p.get('subject') == 'Donald Trump']
         good = []
         for p in polls:                                                     # a poll that cannot be read is left out and counted, not guessed
@@ -503,7 +528,7 @@ def refresh_polls(path, today, trust, report):
         good.sort(key=lambda p: (p['end'], str(p['id'])))
         seen = {p['id'] for p in held['polls']}
         added = [p for p in good if p['id'] not in seen]
-        json.dump({'source': held['source'], 'fetched': str(today), 'polls': good}, open(path, 'w'), separators=(',', ':'))
+        json.dump({'source': VOTEHUB_LABEL, 'fetched': str(today), 'polls': good}, open(path, 'w'), separators=(',', ':'))
         report['read'].append('approval polls')
         if added:
             report['new'].append({'series': 'approval polls', 'added': len(added), 'of_all_adults': sum(1 for p in added if p['population'] == 'a')})
