@@ -682,5 +682,28 @@
   "changes": [
    "C04 (Approval is higher than at the midterms): 46% to 37%."
   ]
+ },
+ {
+  "as_of": "December 21, 2026",
+  "mean": 0.38,
+  "median": 0.39,
+  "p25": 0.287,
+  "p75": 0.472,
+  "above_half": 0.172,
+  "in_favor": 25,
+  "likely": 0.381,
+  "vote": 47.4,
+  "landed": [],
+  "open": 44,
+  "call": "D",
+  "call_status": "provisional",
+  "pm": null,
+  "both": 0.361,
+  "official": null,
+  "call_changes": [],
+  "file": "2026-12-21T051929Z.json",
+  "made": "2026-12-21T05:19:29Z",
+  "engine": "2026.11e",
+  "changes": []
  }
 ]
