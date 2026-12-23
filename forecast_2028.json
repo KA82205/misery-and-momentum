@@ -11,7 +11,7 @@
  "favors_party_in_power": false,
  "call": "D",
  "pm": null,
- "both": 0.361,
+ "both": 0.362,
  "economy": {
   "status": "estimate",
   "years": {
@@ -39,7 +39,7 @@
   },
   "chance": {
    "misery": 0.663,
-   "growth": 0.551,
+   "growth": 0.55,
    "loss_rule": 0.749
   },
   "final": {
@@ -57,8 +57,8 @@
    "sd_growth": 2.37
   },
   "combos": {
-   "both": 0.361,
-   "misery_only": 0.301,
+   "both": 0.362,
+   "misery_only": 0.3,
    "growth_only": 0.087,
    "neither": 0.251
   },
@@ -534,6 +534,24 @@
    "misery_chance": 0.663,
    "growth_keeps": false,
    "growth_chance": 0.551,
+   "loss_rule": false,
+   "loss_rule_chance": 0.749
+  },
+  {
+   "date": "2026-12-23",
+   "year": 2028,
+   "status": "estimate",
+   "survey": "2026Q4",
+   "prices_through": "2026-11",
+   "output_through": "2026-07",
+   "misery_before": 7.1,
+   "misery": 6.5,
+   "growth_before": 2.2,
+   "growth": 1.9,
+   "misery_keeps": true,
+   "misery_chance": 0.663,
+   "growth_keeps": false,
+   "growth_chance": 0.55,
    "loss_rule": false,
    "loss_rule_chance": 0.749
   }
