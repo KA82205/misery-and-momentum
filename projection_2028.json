@@ -580,7 +580,7 @@
    "p": 0.838,
    "p_calm": 1.0,
    "p_recession": 0.511,
-   "note": "State economies are growing in 49 of 51 now. This key has failed only in sharp downturns (1980, 2020).",
+   "note": "State economies are growing in 50 of 51 now. This key has failed only in sharp downturns (1980, 2020).",
    "landed": false,
    "status": "unresolved"
   },
@@ -700,7 +700,7 @@
    "p": 0.539,
    "p_calm": 0.794,
    "p_recession": 0.025,
-   "note": "So far this term, growth is above its 2024 pace in states holding 393 electoral votes.",
+   "note": "So far this term, growth is above its 2024 pace in states holding 384 electoral votes.",
    "landed": false,
    "status": "unresolved"
   },
@@ -1199,7 +1199,7 @@
   "HOUST": "November 2026",
   "ICSA": "November 2026",
   "quarterly": "2026 Q3",
-  "states": "2026-10",
+  "states": "2026-11",
   "approval_polls": "2026-12-23"
  },
  "odds_entered": "not entered: counted from the record",
@@ -1757,10 +1757,10 @@
   }
  },
  "states": {
-  "through": "2026-10",
-  "growing": 49,
-  "growing_ev": 525.0,
-  "faster_ev": 393.0
+  "through": "2026-11",
+  "growing": 50,
+  "growing_ev": 529.0,
+  "faster_ev": 384.0
  },
  "data_through": {
   "monthly": "November 2026",

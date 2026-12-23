@@ -25,15 +25,9 @@
  ],
  "new": [
   {
-   "series": "DPCERA3M086SBEA",
+   "series": "state indexes",
    "through": "2026-11",
    "was": "2026-10"
-  },
-  {
-   "series": "the figures for the two rules about the economy",
-   "what": [
-    "A939RX0Q048SBEA"
-   ]
   }
  ],
  "held": [],
@@ -44,8 +38,8 @@
   "state": "same",
   "said": "the survey of 2026 Q4 is the one the outlook already holds; read by rule it would give jobs_a_month [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51] (entered: [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 50, 50, 50, 50, 50, 50])"
  },
- "made": "2026-12-23T14:24:01Z",
- "economy_read": "2026-12-23T14:24:01Z",
+ "made": "2026-12-23T15:24:34Z",
+ "economy_read": "2026-12-23T15:24:34Z",
  "read_on": {
   "economy": "2026-12-23",
   "polls": "2026-12-23"
