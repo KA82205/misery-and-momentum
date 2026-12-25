@@ -847,5 +847,28 @@
   "made": "2026-12-24T01:22:57Z",
   "engine": "2026.11e",
   "changes": []
+ },
+ {
+  "as_of": "December 25, 2026",
+  "mean": 0.375,
+  "median": 0.383,
+  "p25": 0.281,
+  "p75": 0.467,
+  "above_half": 0.16,
+  "in_favor": 24,
+  "likely": 0.367,
+  "vote": 47.0,
+  "landed": [],
+  "open": 44,
+  "call": "D",
+  "call_status": "provisional",
+  "pm": null,
+  "both": 0.362,
+  "official": null,
+  "call_changes": [],
+  "file": "2026-12-25T052401Z.json",
+  "made": "2026-12-25T05:24:01Z",
+  "engine": "2026.11e",
+  "changes": []
  }
 ]
