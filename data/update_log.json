@@ -45,11 +45,11 @@
   "HOUST: the Census Bureau gives the same 12 figures",
   "INDPRO: the Federal Reserve Board gives the same 12 figures"
  ],
- "made": "2026-12-25T05:24:01Z",
- "economy_read": "2026-12-25T05:24:01Z",
+ "made": "2026-12-26T05:24:36Z",
+ "economy_read": "2026-12-26T05:24:36Z",
  "read_on": {
-  "economy": "2026-12-25",
-  "polls": "2026-12-25"
+  "economy": "2026-12-26",
+  "polls": "2026-12-26"
  },
  "held_names": [],
  "keys_held": []
