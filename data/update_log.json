@@ -5,7 +5,7 @@
  "new": [
   {
    "series": "approval polls",
-   "added": 2,
+   "added": 1,
    "of_all_adults": 0
   }
  ],
@@ -13,7 +13,7 @@
  "failed": [],
  "confirmed": [],
  "trusted": [],
- "made": "2026-12-28T17:24:34Z",
+ "made": "2026-12-28T18:23:38Z",
  "economy_read": "2026-12-28T05:24:33Z",
  "read_on": {
   "economy": "2026-12-28",
