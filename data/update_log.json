@@ -2,12 +2,18 @@
  "read": [
   "approval polls"
  ],
- "new": [],
+ "new": [
+  {
+   "series": "approval polls",
+   "added": 1,
+   "of_all_adults": 0
+  }
+ ],
  "held": [],
  "failed": [],
  "confirmed": [],
  "trusted": [],
- "made": "2026-12-28T20:24:05Z",
+ "made": "2026-12-28T22:23:58Z",
  "economy_read": "2026-12-28T05:24:33Z",
  "read_on": {
   "economy": "2026-12-28",
