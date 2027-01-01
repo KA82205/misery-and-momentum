@@ -25,6 +25,16 @@
  ],
  "new": [
   {
+   "series": "SP500",
+   "through": "2026-12",
+   "was": "2026-11"
+  },
+  {
+   "series": "ICSA",
+   "through": "2026-12",
+   "was": "2026-11"
+  },
+  {
    "series": "polls naming a third candidate"
   }
  ],
@@ -41,15 +51,15 @@
   "UMCSENT: the University of Michigan gives the same 12 figures",
   "MCOILWTICO: the Energy Information Administration was not reached to compare (HTTPError: HTTP Error 403: Forbidden)",
   "ICSA: the Department of Labor was not reached to compare (HTTPError: HTTP Error 403: Forbidden)",
-  "SP500: Yahoo Finance (a second copy of the closes) gives the same 12 figures",
+  "SP500: Yahoo Finance (a second copy of the closes) gives the same 13 figures",
   "HOUST: the Census Bureau gives the same 12 figures",
   "INDPRO: the Federal Reserve Board gives the same 12 figures"
  ],
- "made": "2026-12-31T05:23:36Z",
- "economy_read": "2026-12-31T05:23:36Z",
+ "made": "2027-01-01T05:23:52Z",
+ "economy_read": "2027-01-01T05:23:52Z",
  "read_on": {
-  "economy": "2026-12-31",
-  "polls": "2026-12-31"
+  "economy": "2027-01-01",
+  "polls": "2027-01-01"
  },
  "held_names": [],
  "keys_held": []
